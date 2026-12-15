@@ -1,6 +1,6 @@
 package org.polyfrost.polytime
 
-import java.util.*
+import java.util.Calendar
 
 val irlTime: Float
     get() {
@@ -11,23 +11,6 @@ val irlTime: Float
                 calendar.get(Calendar.MILLISECOND) / 3600000f
     }
 
-fun Float.isWithinPeriod(periodStart: Float, periodEnd: Float): Boolean {
-    var current = this
-    var end = periodEnd
-    if (end < periodStart) {
-        end += 24f
-        if (current < periodStart) {
-            current += 24f
-        }
-    }
-
-    return current in periodStart..end
-}
-
 fun Float.realTimeToGameTime(): Long {
     return (this * 1_000L).toLong() + 18_000L
-}
-
-fun map(x: Float, inMin: Float, inMax: Float, outMin: Float, outMax: Float): Float {
-    return (x - inMin) * (outMax - outMin) / (inMax - inMin) + outMin
 }

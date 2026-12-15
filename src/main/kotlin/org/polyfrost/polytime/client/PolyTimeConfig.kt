@@ -102,10 +102,5 @@ object PolyTimeConfig : Config("${PolyTimeConstants.ID}.json", "/assets/polytime
         addDependency("forwardKeyBind", "IRL Time") { if (isIrlTime) Property.Display.DISABLED else Property.Display.SHOWN }
         addDependency("backwardKeybind", "IRL Time") { if (isIrlTime) Property.Display.DISABLED else Property.Display.SHOWN }
         addDependency("keybindSpeed", "IRL Time") { if (isIrlTime) Property.Display.DISABLED else Property.Display.SHOWN }
-
-        addCallback<Boolean>("isIrlTime") { enabled ->
-            if (enabled) RealTimeHandler.populateTime()
-            false
-        }
     }
 }
